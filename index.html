@@ -57,6 +57,11 @@ canvas:active{cursor:grabbing}
   #cap span{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){#startScreen{transition:none}}
+
+/* YouTube music player */
+#musicPlayer{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));right:12px;width:190px;aspect-ratio:16/9;border:1px solid rgba(255,170,190,.28);border-radius:12px;overflow:hidden;background:#16040c;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#musicPlayer iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:480px){#musicPlayer{width:142px;right:8px;top:max(8px,env(safe-area-inset-top))}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
@@ -73,6 +78,7 @@ canvas:active{cursor:grabbing}
   </div>
 </div>
 <div id="hint">Коснись сердца, чтобы увидеть волшебство</div>
+<div id="musicPlayer" aria-label="Музыка для сюрприза"></div>
 <aside id="stats" aria-live="off">
   <div><b id="nW">0</b><span>слов</span></div>
   <div><b id="nL">0</b><span>букв</span></div>
@@ -509,6 +515,13 @@ Promise.race([
   const startScreen = document.getElementById('startScreen');
   document.getElementById('startButton').addEventListener('click', () => {
     startScreen.classList.add('hide');
+    const player = document.getElementById('musicPlayer');
+    const frame = document.createElement('iframe');
+    frame.title = 'Adriano Celentano — Ja tebia liubliu';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+    frame.allowFullscreen = true;
+    frame.src = 'https://www.youtube-nocookie.com/embed/tcu0K2mKuVQ?autoplay=1&playsinline=1&controls=1&loop=1&playlist=tcu0K2mKuVQ';
+    player.appendChild(frame);
     setTimeout(() => { startScreen.style.display = 'none'; }, 950);
   }, {once:true});
 });
