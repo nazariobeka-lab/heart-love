@@ -58,9 +58,9 @@ canvas:active{cursor:grabbing}
 }
 @media(prefers-reduced-motion:reduce){#startScreen{transition:none}}
 
-/* YouTube music player */
+/* Встроенный аудиоплеер */
 #musicPlayer{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));right:12px;width:190px;aspect-ratio:16/9;border:1px solid rgba(255,170,190,.28);border-radius:12px;overflow:hidden;background:#16040c;box-shadow:0 8px 28px rgba(0,0,0,.35)}
-#musicPlayer iframe{width:100%;height:100%;border:0;display:block}
+#musicPlayer{height:42px;aspect-ratio:auto;}
 @media(max-width:480px){#musicPlayer{width:142px;right:8px;top:max(8px,env(safe-area-inset-top))}}
 </style>
 <script type="importmap">
@@ -78,7 +78,7 @@ canvas:active{cursor:grabbing}
   </div>
 </div>
 <div id="hint">Коснись сердца, чтобы увидеть волшебство</div>
-<div id="musicPlayer" aria-label="Музыка для сюрприза"></div>
+<audio id="musicPlayer" controls preload="auto" aria-label="Музыка для сюрприза"><source src="music.mp3" type="audio/mpeg"></audio>
 <aside id="stats" aria-live="off">
   <div><b id="nW">0</b><span>слов</span></div>
   <div><b id="nL">0</b><span>букв</span></div>
@@ -516,12 +516,7 @@ Promise.race([
   document.getElementById('startButton').addEventListener('click', () => {
     startScreen.classList.add('hide');
     const player = document.getElementById('musicPlayer');
-    const frame = document.createElement('iframe');
-    frame.title = 'Музыка для тебя';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture';
-    frame.allowFullscreen = true;
-    frame.src = 'https://www.youtube-nocookie.com/embed/tcu0K2mKuVQ?autoplay=1&playsinline=1&controls=1';
-    player.appendChild(frame);
+    player.play().catch(() => { player.controls = true; });
     setTimeout(() => { startScreen.style.display = 'none'; }, 950);
   }, {once:true});
 });
